@@ -30,7 +30,28 @@
 
 ---
 
-## Try the Demo Locally (Quick Start)
+## Live Interactive Demo (No Install Required!)
+
+Try **My Space** directly in your browser—no downloads, no setup, and \$0 server cost:
+
+> **Live Demo URL:** `https://<your-username>.github.io/<repo-name>/`
+
+The hosted GitHub Pages demo runs in **Interactive Browser Sandbox Mode** (backed by your browser's `IndexedDB` + `localStorage`), so visitors can immediately:
+- Sign in with one click as **Alex (Owner)** or **Sam (Teammate)** (or register a new account)
+- Switch between **Home**, **Work**, and **School** spaces & create custom Spaces
+- Upload real files and **import whole folders** from their computer
+- Preview PDFs, images, Markdown, JSON, audio, and video inline
+- Create and test **password-protected share links** (`#/share/...`) and switch accounts to test **Shared with me**
+- Reset all demo data anytime with one click
+
+### Deploying Your Own Live Demo on GitHub Pages
+1. Push this repository to GitHub.
+2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. The included [deploy-pages.yml](.github/workflows/deploy-pages.yml) workflow automatically builds and deploys the interactive demo on every push!
+
+---
+
+## Run Full Stack Locally (Java Backend + React Frontend)
 
 ### Option 1 — Docker Compose *(Zero Java/Node install required)*
 

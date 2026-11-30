@@ -27,6 +27,7 @@ import type {
   SharePermission,
 } from '../types';
 import { formatDateTime } from '../utils/format';
+import { assetUrl, buildShareUrl } from '../utils/env';
 
 interface ShareFolderModalProps {
   folder: FolderItem | null;
@@ -125,7 +126,7 @@ export function ShareFolderModal({ folder, onClose }: ShareFolderModalProps) {
 
   if (!folder) return null;
 
-  const getShareUrl = (token: string) => `${window.location.origin}/share/${token}`;
+  const getShareUrl = (token: string) => buildShareUrl(token);
 
   const copyLink = async (link: ShareLinkItem) => {
     try {
@@ -222,7 +223,7 @@ export function ShareFolderModal({ folder, onClose }: ShareFolderModalProps) {
         <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3 min-w-0">
             <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 shrink-0">
-              <img src="/icons/folder.svg" alt="" className="w-6 h-6 object-contain" />
+              <img src={assetUrl('icons/folder.svg')} alt="" className="w-6 h-6 object-contain" />
             </div>
             <div className="min-w-0">
               <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">

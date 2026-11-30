@@ -3,6 +3,7 @@ import { FolderPlus, X, Home, Moon, Sun, Monitor, Settings as SettingsIcon, Chec
 import type { FolderItem, SpaceColor, SpaceItem, UserProfile } from '../types';
 import { useTheme, type ThemePreference } from '../context/ThemeContext';
 import { formatBytes, formatShortDate } from '../utils/format';
+import { assetUrl } from '../utils/env';
 import { getSpaceDotClass, SPACE_COLORS } from '../utils/spaceColors';
 
 export function TextPromptModal({
@@ -243,7 +244,7 @@ export function MoveModal({
                   : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
               }`}
             >
-              <img src="/icons/folder.svg" alt="" className="w-4 h-4 shrink-0" />
+              <img src={assetUrl('icons/folder.svg')} alt="" className="w-4 h-4 shrink-0" />
               <span className="truncate">{f.name}</span>
             </button>
           ))}

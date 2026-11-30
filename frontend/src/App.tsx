@@ -1,10 +1,11 @@
 import { Loader2 } from 'lucide-react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthPage } from './pages/AuthPage';
 import { DriveApp } from './pages/DriveApp';
 import { SharedFolderPage } from './pages/SharedFolderPage';
+import { IS_DEMO_SANDBOX } from './utils/env';
 
 function MainRoute() {
   const { user, loading } = useAuth();
@@ -22,15 +23,17 @@ function MainRoute() {
 }
 
 export default function App() {
+  const Router = IS_DEMO_SANDBOX ? HashRouter : BrowserRouter;
+
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <Router>
           <Routes>
             <Route path="/share/:token" element={<SharedFolderPage />} />
             <Route path="*" element={<MainRoute />} />
           </Routes>
-        </BrowserRouter>
+        </Router>
       </AuthProvider>
     </ThemeProvider>
   );

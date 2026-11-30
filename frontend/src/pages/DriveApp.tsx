@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../api/client';
+import { resetDemoSandbox } from '../api/demoSandbox';
 import {
   FileCardThumbnail,
   FileTypeIcon,
@@ -54,6 +55,7 @@ import {
   type ExtractedUploadPayload,
 } from '../utils/folderDrop';
 import { formatBytes, formatDateTime, formatShortDate } from '../utils/format';
+import { assetUrl, IS_DEMO_SANDBOX } from '../utils/env';
 import { getSpaceDotClass } from '../utils/spaceColors';
 
 type NavTab = 'drive' | 'shared' | 'starred' | 'trash';
@@ -745,7 +747,7 @@ export function DriveApp() {
           {/* Brand */}
           <div className="flex items-center gap-2.5 px-2 pt-1">
             <img
-              src="/logo.png"
+              src={assetUrl('logo.png')}
               alt="My Space Logo"
               className="w-9 h-9 object-contain shrink-0 select-none"
             />
@@ -924,7 +926,25 @@ export function DriveApp() {
         </div>
 
         {/* Storage & User Footer */}
-        <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="space-y-3.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          {IS_DEMO_SANDBOX && (
+            <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-indigo-50/80 dark:bg-indigo-500/10 border border-indigo-200/70 dark:border-indigo-500/25 text-[11px]">
+              <span className="font-medium text-indigo-700 dark:text-indigo-300">
+                Browser Demo
+              </span>
+              <button
+                type="button"
+                onClick={async () => {
+                  await resetDemoSandbox();
+                  window.location.reload();
+                }}
+                className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          )}
+
           {/* Quota */}
           {user && (
             <div className="px-2 space-y-2">

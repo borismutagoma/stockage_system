@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import type { FolderItem, SpaceColor, SpaceItem } from '../types';
 import type { ExtractedUploadPayload } from '../utils/folderDrop';
 import { formatBytes } from '../utils/format';
+import { assetUrl } from '../utils/env';
 import { getSpaceDotClass, SPACE_COLORS } from '../utils/spaceColors';
 
 interface ImportFolderModalProps {
@@ -115,7 +116,7 @@ export function ImportFolderModal({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3 min-w-0">
-            <img src="/icons/folder.svg" alt="" className="w-7 h-7 shrink-0" />
+            <img src={assetUrl('icons/folder.svg')} alt="" className="w-7 h-7 shrink-0" />
             <div className="min-w-0">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                 Import “{pendingImport.rootFolderName || 'Folder'}”

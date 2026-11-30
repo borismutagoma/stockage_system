@@ -18,6 +18,8 @@ import type {
   UnlockShareResponse,
   UserProfile,
 } from '../types';
+import { IS_DEMO_SANDBOX } from '../utils/env';
+import { demoApi } from './demoSandbox';
 
 const TOKEN_KEY = 'stockage_access_token';
 
@@ -73,7 +75,7 @@ function triggerBlobDownload(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export const api = {
+const httpApi = {
   // Auth
   authConfig(): Promise<AuthConfig> {
     return request('/api/auth/config');
@@ -644,3 +646,6 @@ function uploadWithProgress(
     xhr.send(formData);
   });
 }
+
+export const api: typeof httpApi = IS_DEMO_SANDBOX ? demoApi : httpApi;
+

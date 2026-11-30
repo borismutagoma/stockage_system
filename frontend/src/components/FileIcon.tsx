@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import type { FileCategory, FileItem } from '../types';
+import { assetUrl } from '../utils/env';
 
 export interface FileVisualInfo {
   iconSrc: string;
@@ -25,7 +26,7 @@ export function getFileVisualInfo(file: {
 
   if (mime === 'application/pdf' || ext === 'pdf') {
     return {
-      iconSrc: '/icons/pdf.svg',
+      iconSrc: assetUrl('icons/pdf.svg'),
       badge: 'PDF',
       bannerBg: 'bg-gradient-to-br from-rose-50 to-red-100/70 dark:from-rose-950/50 dark:to-red-900/30',
       badgeClass: 'bg-red-600 text-white',
@@ -36,7 +37,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'doc' || ext === 'docx' || mime.includes('wordprocessingml') || mime.includes('msword')) {
     return {
-      iconSrc: '/icons/word.svg',
+      iconSrc: assetUrl('icons/word.svg'),
       badge: ext ? ext.toUpperCase() : 'DOC',
       bannerBg: 'bg-gradient-to-br from-blue-50 to-sky-100/70 dark:from-blue-950/50 dark:to-sky-900/30',
       badgeClass: 'bg-blue-600 text-white',
@@ -47,7 +48,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'xls' || ext === 'xlsx' || ext === 'csv' || mime.includes('spreadsheet') || mime.includes('excel')) {
     return {
-      iconSrc: '/icons/excel.svg',
+      iconSrc: assetUrl('icons/excel.svg'),
       badge: ext ? ext.toUpperCase() : 'XLS',
       bannerBg: 'bg-gradient-to-br from-emerald-50 to-green-100/70 dark:from-emerald-950/50 dark:to-green-900/30',
       badgeClass: 'bg-emerald-600 text-white',
@@ -58,7 +59,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'ppt' || ext === 'pptx' || mime.includes('presentation') || mime.includes('powerpoint')) {
     return {
-      iconSrc: '/icons/powerpoint.svg',
+      iconSrc: assetUrl('icons/powerpoint.svg'),
       badge: ext ? ext.toUpperCase() : 'PPT',
       bannerBg: 'bg-gradient-to-br from-orange-50 to-amber-100/70 dark:from-orange-950/50 dark:to-amber-900/30',
       badgeClass: 'bg-orange-600 text-white',
@@ -70,7 +71,7 @@ export function getFileVisualInfo(file: {
   if (mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'svg'].includes(ext)) {
     const isRaster = mime !== 'image/svg+xml' && ext !== 'svg';
     return {
-      iconSrc: '/icons/image.svg',
+      iconSrc: assetUrl('icons/image.svg'),
       badge: ext ? ext.toUpperCase() : 'IMG',
       bannerBg: 'bg-gradient-to-br from-pink-50 to-rose-100/70 dark:from-pink-950/40 dark:to-rose-900/30',
       badgeClass: 'bg-pink-600 text-white',
@@ -81,7 +82,7 @@ export function getFileVisualInfo(file: {
 
   if (mime.startsWith('video/') || ['mp4', 'mov', 'avi', 'mkv', 'webm'].includes(ext)) {
     return {
-      iconSrc: '/icons/video.svg',
+      iconSrc: assetUrl('icons/video.svg'),
       badge: ext ? ext.toUpperCase() : 'VIDEO',
       bannerBg: 'bg-gradient-to-br from-purple-50 to-violet-100/70 dark:from-purple-950/50 dark:to-violet-900/30',
       badgeClass: 'bg-purple-600 text-white',
@@ -92,7 +93,7 @@ export function getFileVisualInfo(file: {
 
   if (mime.startsWith('audio/') || ['mp3', 'wav', 'flac', 'ogg', 'm4a'].includes(ext)) {
     return {
-      iconSrc: '/icons/audio.svg',
+      iconSrc: assetUrl('icons/audio.svg'),
       badge: ext ? ext.toUpperCase() : 'AUDIO',
       bannerBg: 'bg-gradient-to-br from-teal-50 to-cyan-100/70 dark:from-teal-950/50 dark:to-cyan-900/30',
       badgeClass: 'bg-teal-600 text-white',
@@ -103,7 +104,7 @@ export function getFileVisualInfo(file: {
 
   if (file.category === 'archive' || ['zip', 'rar', '7z', 'tar', 'gz'].includes(ext)) {
     return {
-      iconSrc: '/icons/zip.svg',
+      iconSrc: assetUrl('icons/zip.svg'),
       badge: ext ? ext.toUpperCase() : 'ZIP',
       bannerBg: 'bg-gradient-to-br from-amber-50 to-yellow-100/70 dark:from-amber-950/50 dark:to-yellow-900/30',
       badgeClass: 'bg-amber-600 text-white',
@@ -114,7 +115,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'java') {
     return {
-      iconSrc: '/icons/java.svg',
+      iconSrc: assetUrl('icons/java.svg'),
       badge: 'JAVA',
       bannerBg: 'bg-gradient-to-br from-orange-50 to-red-100/60 dark:from-orange-950/40 dark:to-red-900/30',
       badgeClass: 'bg-orange-600 text-white',
@@ -125,7 +126,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'py') {
     return {
-      iconSrc: '/icons/python.svg',
+      iconSrc: assetUrl('icons/python.svg'),
       badge: 'PY',
       bannerBg: 'bg-gradient-to-br from-sky-50 to-amber-100/60 dark:from-sky-950/50 dark:to-amber-900/20',
       badgeClass: 'bg-sky-600 text-white',
@@ -136,7 +137,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'ts' || ext === 'tsx') {
     return {
-      iconSrc: '/icons/code.svg',
+      iconSrc: assetUrl('icons/code.svg'),
       badge: ext.toUpperCase(),
       bannerBg: 'bg-gradient-to-br from-blue-50 to-indigo-100/70 dark:from-blue-950/50 dark:to-indigo-900/30',
       badgeClass: 'bg-blue-600 text-white',
@@ -147,7 +148,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'js' || ext === 'jsx') {
     return {
-      iconSrc: '/icons/js.svg',
+      iconSrc: assetUrl('icons/js.svg'),
       badge: ext.toUpperCase(),
       bannerBg: 'bg-gradient-to-br from-yellow-50 to-amber-100/70 dark:from-yellow-950/40 dark:to-amber-900/30',
       badgeClass: 'bg-amber-500 text-slate-950',
@@ -158,7 +159,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'json' || mime === 'application/json') {
     return {
-      iconSrc: '/icons/json.svg',
+      iconSrc: assetUrl('icons/json.svg'),
       badge: 'JSON',
       bannerBg: 'bg-gradient-to-br from-slate-100 to-amber-50 dark:from-slate-800/80 dark:to-amber-950/30',
       badgeClass: 'bg-slate-700 text-white',
@@ -169,7 +170,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'md') {
     return {
-      iconSrc: '/icons/markdown.svg',
+      iconSrc: assetUrl('icons/markdown.svg'),
       badge: 'MD',
       bannerBg: 'bg-gradient-to-br from-indigo-50 to-slate-100 dark:from-indigo-950/50 dark:to-slate-800/60',
       badgeClass: 'bg-indigo-600 text-white',
@@ -180,7 +181,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'html' || ext === 'htm') {
     return {
-      iconSrc: '/icons/html.svg',
+      iconSrc: assetUrl('icons/html.svg'),
       badge: 'HTML',
       bannerBg: 'bg-gradient-to-br from-orange-50 to-rose-100/60 dark:from-orange-950/50 dark:to-rose-900/30',
       badgeClass: 'bg-orange-600 text-white',
@@ -191,7 +192,7 @@ export function getFileVisualInfo(file: {
 
   if (ext === 'css') {
     return {
-      iconSrc: '/icons/css.svg',
+      iconSrc: assetUrl('icons/css.svg'),
       badge: 'CSS',
       bannerBg: 'bg-gradient-to-br from-sky-50 to-blue-100/70 dark:from-sky-950/50 dark:to-blue-900/30',
       badgeClass: 'bg-sky-600 text-white',
@@ -202,7 +203,7 @@ export function getFileVisualInfo(file: {
 
   if (mime.startsWith('text/') || ext === 'txt' || ext === 'log') {
     return {
-      iconSrc: '/icons/text.svg',
+      iconSrc: assetUrl('icons/text.svg'),
       badge: ext ? ext.toUpperCase() : 'TXT',
       bannerBg: 'bg-gradient-to-br from-slate-100 to-slate-200/60 dark:from-slate-800/80 dark:to-slate-900/80',
       badgeClass: 'bg-slate-600 text-white',
@@ -212,7 +213,7 @@ export function getFileVisualInfo(file: {
   }
 
   return {
-    iconSrc: '/icons/file.svg',
+    iconSrc: assetUrl('icons/file.svg'),
     badge: ext ? ext.toUpperCase().slice(0, 5) : 'FILE',
     bannerBg: 'bg-gradient-to-br from-slate-100 to-slate-200/70 dark:from-slate-800/80 dark:to-slate-900/70',
     badgeClass: 'bg-slate-600 text-white',
@@ -225,7 +226,7 @@ export function FolderBadgeIcon({ size = 26 }: { size?: number }) {
   return (
     <div className="flex items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-500/15 p-2 shrink-0">
       <img
-        src="/icons/folder.svg"
+        src={assetUrl('icons/folder.svg')}
         alt="Folder"
         style={{ width: size, height: size }}
         className="object-contain select-none"

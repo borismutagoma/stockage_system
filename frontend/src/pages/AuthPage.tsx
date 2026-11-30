@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import type { DemoAccountHint } from '../types';
+import { assetUrl } from '../utils/env';
 
 export function AuthPage() {
   const { login, register } = useAuth();
@@ -85,7 +86,7 @@ export function AuthPage() {
         {/* Brand Logo Header */}
         <div className="flex items-center gap-2.5 mb-7">
           <img
-            src="/logo.png"
+            src={assetUrl('logo.png')}
             alt="My Space Logo"
             className="w-9 h-9 object-contain select-none"
           />

@@ -26,6 +26,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import type { FileItem, SharedFolderContents, SharedLinkPublicInfo } from '../types';
 import { extractFromFolderInput } from '../utils/folderDrop';
+import { assetUrl } from '../utils/env';
 import { formatBytes, formatDateTime, formatShortDate } from '../utils/format';
 
 export function SharedFolderPage() {
@@ -258,7 +259,7 @@ export function SharedFolderPage() {
         <div className="h-8" />
         <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <img src="/logo.png" alt="My Space" className="w-8 h-8 object-contain" />
+            <img src={assetUrl('logo.png')} alt="My Space" className="w-8 h-8 object-contain" />
             <span className="text-lg font-bold text-slate-900 dark:text-white">My Space</span>
           </div>
           <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -292,14 +293,14 @@ export function SharedFolderPage() {
         <div className="h-8" />
         <div className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs px-8 py-9 space-y-6">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="My Space" className="w-9 h-9 object-contain" />
+            <img src={assetUrl('logo.png')} alt="My Space" className="w-9 h-9 object-contain" />
             <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               My Space
             </span>
           </div>
 
           <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-            <img src="/icons/folder.svg" alt="" className="w-9 h-9 shrink-0" />
+            <img src={assetUrl('icons/folder.svg')} alt="" className="w-9 h-9 shrink-0" />
             <div className="min-w-0">
               <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
                 {info.folderName}
@@ -386,7 +387,7 @@ export function SharedFolderPage() {
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Link to="/" className="flex items-center gap-2 shrink-0">
-              <img src="/logo.png" alt="My Space" className="w-8 h-8 object-contain" />
+              <img src={assetUrl('logo.png')} alt="My Space" className="w-8 h-8 object-contain" />
               <span className="text-base font-bold text-slate-900 dark:text-white hidden sm:inline">
                 My Space
               </span>
