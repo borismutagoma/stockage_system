@@ -34,7 +34,7 @@
 
 Try **My Space** directly in your browser—no downloads, no setup, and \$0 server cost:
 
-> **Live Demo URL:** `https://<borismutagoma>.github.io/<stockage_system>/`
+> **Live Demo URL:** `https://borismutagoma.github.io/stockage_system/`
 
 The hosted GitHub Pages demo runs in **Interactive Browser Sandbox Mode** (backed by your browser's `IndexedDB` + `localStorage`), so visitors can immediately:
 - Sign in with one click as **Alex (Owner)** or **Sam (Teammate)** (or register a new account)
