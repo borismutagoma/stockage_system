@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: myspace-backend
+    environment:
+      APP_DEMO_ENABLED: "true"
+      APP_STORAGE_ROOT: /app/storage
+      APP_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-myspace-demo-jwt-secret-key-change-me-in-production-2026!}
+    ports:
+      - "8080:8080"
+    volumes:
+      - myspace_data:/app/data
+      - myspace_storage:/app/storage
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: myspace-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  myspace_data:
+  myspace_storage:

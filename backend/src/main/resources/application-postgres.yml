@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/stockage}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME:stockage}
+    password: ${SPRING_DATASOURCE_PASSWORD:stockage}
+  h2:
+    console:
+      enabled: false
